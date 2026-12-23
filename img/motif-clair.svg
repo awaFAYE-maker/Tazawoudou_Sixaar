@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><g id="e"><rect x="-11" y="-11" width="22" height="22"/><rect x="-11" y="-11" width="22" height="22" transform="rotate(45)"/><circle r="4"/></g></defs>
+<g fill="none" stroke="#1459d9" stroke-opacity=".07" stroke-width="1">
+<use href="#e" x="32" y="32"/><use href="#e" x="0" y="0"/><use href="#e" x="64" y="0"/><use href="#e" x="0" y="64"/><use href="#e" x="64" y="64"/>
+<path d="M32 0v16.4M32 47.6V64M0 32h16.4M47.6 32H64"/>
+</g></svg>

@@ -1,13 +1,13 @@
-# Tazawoudou_Sixaar
+# Tazawoudou_Sixaar — Application du Daara Tazawudou Sixaar
 
-Site web du dahira **Tazawoudou Sixaar** : cellules, bibliothèque de Khassaïdes et Kaggu en PDF, événements, commissions, cotisations.
+Application web mobile (installable sur téléphone) : cellules (groupes Gor Yalla et Sokhna), direction, commissions, projets Sixaar, vidéos, bibliothèque PDF (Khassaïdes, Kaggu), règlement, rendez-vous, galerie, cotisations et dons.
 
-## Structure
-- `index.html` : la page du site
-- `style.css` : les couleurs et le design
-- `data.js` : **le seul fichier à modifier** (cellules, PDF, événements, numéros)
-- `script.js` : le code qui construit les pages
-- `pdf/` : tes fichiers PDF (kaggu.pdf, etc.)
+## Fichiers
+- `data.js` : **le seul fichier à modifier** (cellules, responsables, numéros, liens WhatsApp, vidéos, annonces, livres…)
+- `index.html`, `style.css`, `script.js` : l'application (à ne pas modifier)
+- `manifest.json`, `sw.js`, `icons/` : installation sur le téléphone
+- `img/` : logo, affiche du règlement, décors, photos
+- `pdf/` : tes PDF (kaggu.pdf, jawartu.pdf…) — les noms doivent correspondre exactement à ceux de `data.js`
 
 ## Mise en ligne
 GitHub → Settings → Pages → Branch `main` / dossier `/ (root)` → Save.
