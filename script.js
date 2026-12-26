@@ -320,13 +320,13 @@ const ECRANS = {
   diwanou(id) {
     const w = DIWANOU.find(x => x.id === id);
     if (!w) return ECRANS.introuvable();
+    // Un seul groupe national : tous les Gor Yalla ensemble, toutes les Sokhna ensemble.
     return `${titre(w.nom, w.desc)}
-      ${w.groupe ? `<div class="actions" style="margin:0 0 1rem">${boutonWa(w.groupe, "Rejoindre le groupe national")}</div>` : ""}
-      ${sect(`Groupes ${w.cible} par cellule`)}
-      <div class="registre">${CEL.map(c => {
-        const g = c.groupes.find(x => x.type === w.cible);
-        return g ? `<div class="rang">${arche(c.photo, c.ville)}<span class="corps"><b>${esc(c.nom)}</b><small>${esc(g.responsable || "")}</small></span>${boutonWa(lienGroupe(g))}</div>` : "";
-      }).join("")}</div>`;
+      <div class="panneau groupe-unique">
+        <div class="groupe-unique-tete">${ico(w.icone)}<b>Groupe unique des ${esc(w.cible)}</b></div>
+        <p>${w.cible === "Sokhna" ? "Toutes les Sokhna du Daara, de toutes les cellules, sont réunies dans un seul groupe." : "Tous les Gor Yalla du Daara, de toutes les cellules, sont réunis dans un seul groupe."}</p>
+        ${w.groupe ? `<div class="actions">${boutonWa(w.groupe, "Rejoindre le groupe")}</div>` : `<p class="bientot">Le lien du groupe sera bientôt disponible.</p>`}
+      </div>`;
   },
 
   ledaara() {
