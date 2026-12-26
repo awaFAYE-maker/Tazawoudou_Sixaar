@@ -420,7 +420,6 @@ const EVENEMENTS = [
 // arabe (facultatif) : titre en arabe, affiché sous le titre dans la Bibliothèque.
 // enLigne / traduction (facultatifs) : identifiant de la fiche sur khassidaenpdf.net (avec autorisation du site).
 const LIVRES = [
-  { titre: "Kaggu", auteur: "Collection de textes mourides", categorie: "Kaggu", fichier: "pdf/kaggu.pdf" },
   { titre: "Jawabou Sokhna Penda Diop", arabe: "جواب سخن بندا جوب", auteur: "Cheikh Ahmadou Bamba", categorie: "Lettres", fichier: "pdf/JawabouSokhnaPendaDiop.pdf", enLigne: "cm7hpi71b006vtmb55p2cccf7" },
   { titre: "Tazawudou Sixaar", arabe: "تزوّد الصّغار", auteur: "Cheikh Ahmadou Bamba", categorie: "Khassaïdes", fichier: "pdf/tazawudou-sixaar.pdf", enLigne: "cm7hpi7pd00gvtmb5lqdncdif", traduction: "cm7hpi7ps00gztmb5ktkvunwg" },
   { titre: "Jawartu", arabe: "جاورت الله", auteur: "Cheikh Ahmadou Bamba", categorie: "Khassaïdes", fichier: "pdf/jawartu.pdf", enLigne: "cm7hpi71c006wtmb53j17f7o1" },
@@ -484,6 +483,6 @@ const REGLEMENT = [
 // ---------- AIDE (FAQ) ----------
 const FAQ = [
   { q: "Comment rejoindre le Daara ?", r: "Ouvrez « Rejoindre » depuis l'accueil et remplissez le formulaire : votre demande part par WhatsApp à votre cellule. Une carte de membre est obligatoire (article 1)." },
-  { q: "Où trouver les Khassaïdes et le Kaggu ?", r: "Dans la Bibliothèque : vous pouvez lire les PDF en ligne ou les télécharger." },
+  { q: "Où trouver les khassidas ?", r: "Dans la Bibliothèque : ils se lisent directement dans le site ou l'application, et peuvent être téléchargés." },
   { q: "Comment contacter ma cellule ?", r: "Accueil → choisissez votre cellule → votre groupe (Gor Yalla ou Sokhna) → bouton WhatsApp." },
 ];

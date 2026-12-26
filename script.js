@@ -207,7 +207,7 @@ function explorer() {
       { k: "projets", i: "briefcase", t: "Projets Sixaar", d: "Foot, Décoration, Traiteur et SIXAARVISUEL TV", c: pl(PROJETS.length, "projet", "projets") },
     ]},
     { t: "Savoir", items: [
-      { k: "bibliotheque", i: "book", t: "Bibliothèque", d: "Khassaïdes, Kaggu et documents en PDF", c: pl(LIVRES.length, "document", "documents") },
+      { k: "bibliotheque", i: "book", t: "Bibliothèque", d: "Khassaïdes, lettres et documents en PDF", c: pl(LIVRES.length, "document", "documents") },
       { k: "videos", i: "play", t: "Vidéos", d: "Sogne, reportages et kourels sur SIXAARVISUEL TV", c: pl(CATEGORIES_VIDEO.length - 1, "catégorie", "catégories") },
       { k: "reglement", i: "scroll", t: "Règlement intérieur", d: "Les règles de vie et de culture du Daara", c: pl(nbArticles, "article", "articles") },
       { k: "evenements", i: "calendar", t: "Rendez-vous", d: "Goudi Aldiouma, Daara Drouss, Sam Fall…", c: pl(EVENEMENTS.length, "rendez-vous", "rendez-vous") },
@@ -416,7 +416,7 @@ const ECRANS = {
   bibliotheque() {
     const cats = [...new Set(LIVRES.map(l => l.categorie))];
     const icoCat = (c) => c === "Documents du Daara" ? "scroll" : c === "Kaggu" ? "file" : c === "Lettres" ? "mail" : "book";
-    return `${titre("Bibliothèque", "Khassaïdes, Kaggu et documents du Daara, à lire ou télécharger")}
+    return `${titre("Bibliothèque", "Khassaïdes, lettres et documents du Daara, à lire ou télécharger")}
       <div class="compteurs">${cats.map(c => `<button class="compteur" data-cat-livre="${esc(c)}"><span class="carre">${ic(icoCat(c))}</span>
         <b>${LIVRES.filter(l => l.categorie === c).length}</b><span>${esc(c)}</span><small>Voir tout ${ic("chevron")}</small></button>`).join("")}</div>
       <input id="rechLivre" class="recherche" type="search" placeholder="Rechercher un titre" aria-label="Rechercher un titre">
