@@ -1,12 +1,12 @@
 // Service worker : l'application s'ouvre même avec une mauvaise connexion.
 // Réseau d'abord (tu vois toujours la dernière version), cache en secours.
-const CACHE = "sixaar-v17b";
+const CACHE = "sixaar-v18";
 const CACHE_PDF = "sixaar-pdf"; // khassidas déjà ouverts, lisibles hors ligne
 const CACHE_CORAN = "sixaar-coran"; // sourates déjà ouvertes, lisibles hors ligne
 const BASE = ["./", "index.html", "style.css", "script.js", "pratique.js", "pratique-plus.js", "data.js", "manifest.json", "img/logo.png", "img/motif.svg", "img/motif-clair.svg", "liseuse.js"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== CACHE_CORAN && k !== CACHE_PDF).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -32,8 +32,10 @@ self.addEventListener("fetch", (e) => {
     }))));
     return;
   }
+  // "no-cache" : on redemande toujours au serveur si le fichier a changé
+  // (sinon le navigateur garde l'ancienne version jusqu'à 10 minutes après une mise à jour)
   e.respondWith(
-    fetch(req).then((res) => {
+    fetch(req, { cache: "no-cache" }).then((res) => {
       const copie = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copie));
       return res;
