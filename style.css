@@ -668,3 +668,4 @@ body.plein main{max-width:none;padding:0}
 .groupe-unique-tete{display:flex;align-items:center;gap:.8rem;font-size:1.1rem;margin-bottom:.6rem}
 .groupe-unique p{color:var(--doux);margin:.2rem 0 .8rem}
 .groupe-unique .bientot{color:var(--or-clair);margin:0}
+.groupe-unique .contact-diw{color:var(--texte, #e9eeff);margin:.2rem 0 .7rem}

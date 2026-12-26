@@ -325,7 +325,11 @@ const ECRANS = {
       <div class="panneau groupe-unique">
         <div class="groupe-unique-tete">${ico(w.icone)}<b>Groupe unique des ${esc(w.cible)}</b></div>
         <p>${w.cible === "Sokhna" ? "Toutes les Sokhna du Daara, de toutes les cellules, sont réunies dans un seul groupe." : "Tous les Gor Yalla du Daara, de toutes les cellules, sont réunis dans un seul groupe."}</p>
-        ${w.groupe ? `<div class="actions">${boutonWa(w.groupe, "Rejoindre le groupe")}</div>` : `<p class="bientot">Le lien du groupe sera bientôt disponible.</p>`}
+        ${w.groupe ? `<div class="actions">${boutonWa(w.groupe, "Rejoindre le groupe")}</div>` : ""}
+        ${chiffres(w.telephone) ? `<p class="contact-diw">Contact : <b>${esc(chiffres(w.telephone).replace(/^221/, "").replace(/(\d{2})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4"))}</b></p>
+          <div class="actions">${boutonWa(wa(w.telephone) + "?text=" + encodeURIComponent(`Salam, je souhaite rejoindre le groupe ${w.cible} du ${w.nom}.`), "Écrire sur WhatsApp")}
+          <a class="btn clair" href="tel:+${chiffres(w.telephone)}">${ic("phone")} Appeler</a></div>` : ""}
+        ${!w.groupe && !chiffres(w.telephone) ? `<p class="bientot">Le lien du groupe sera bientôt disponible.</p>` : ""}
       </div>`;
   },
 

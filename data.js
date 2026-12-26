@@ -219,8 +219,8 @@ const CELLULES = [
 
 // ---------- REGROUPEMENTS NATIONAUX ----------
 const DIWANOU = [
-  { id: "lamp", nom: "DIWAANOU Mame Lamp", icone: "users", desc: "Regroupe les Gor Yalla au niveau national", cible: "Gor Yalla", groupe: "" },
-  { id: "sokhna-diarra", nom: "DIWANOU Sokhna Diarra", icone: "user", desc: "Regroupe l'ensemble des Sokhna au niveau national", cible: "Sokhna", groupe: "" },
+  { id: "lamp", nom: "DIWAANOU Mame Lamp", icone: "users", desc: "Regroupe les Gor Yalla au niveau national", cible: "Gor Yalla", groupe: "", telephone: "221778071853" },
+  { id: "sokhna-diarra", nom: "DIWANOU Sokhna Diarra", icone: "user", desc: "Regroupe l'ensemble des Sokhna au niveau national", cible: "Sokhna", groupe: "", telephone: "221778071853" },
 ];
 
 // ---------- DIRECTION ----------
