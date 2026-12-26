@@ -17,6 +17,8 @@ const stock = {
 // ---------------------------------------------------------------- icônes (SVG)
 const KEP = "https://khassidaenpdf.net/books/";
 const ICONES = {
+  youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>',
   home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
@@ -77,6 +79,7 @@ Object.assign(ICONES, {
   volume: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
   refresh: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>',
   pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
 });
 
@@ -158,6 +161,10 @@ $("pied").innerHTML = `
     <p class="pied-ar" lang="ar" dir="rtl">${esc(NOM_ARABE)}</p>
     <p class="pied-devise">${SITE.devise.map(esc).join('<span class="losange" aria-hidden="true"></span>')}</p>
     <p class="pied-note">${esc(SITE.sloganReglement)}</p>
+    <p class="pied-reseaux" aria-label="Le Daara sur les réseaux sociaux">
+      <a href="${esc(SITE.chaineYoutube)}" target="_blank" rel="noopener">${ic("youtube")}<span>YouTube</span></a>
+      <a href="${esc(SITE.tiktok)}" target="_blank" rel="noopener">${ic("tiktok")}<span>TikTok</span></a>
+    </p>
   </div>`;
 
 const lues = () => new Set(stock.get("sixaar_lues", []));
@@ -302,8 +309,9 @@ const ECRANS = {
       <div class="deux-col">${c.groupes.map(g => `
         <div class="panneau groupe ${g.type === "Sokhna" ? "sokhna" : ""}">
           <h4>${esc(g.type)}</h4>
-          ${info("user", "Responsable : " + (g.responsable || "À préciser"))}
-          ${info("calendar", "Réunion : " + (g.reunion || "À préciser"))}
+          ${g.responsable ? info("user", "Responsable : " + g.responsable) : ""}
+          ${g.reunion ? info("calendar", "Réunion : " + g.reunion) : ""}
+          ${!g.responsable && !lienGroupe(g) ? `<p class="info doux">${ic("info")}<span>Contact bientôt disponible.</span></p>` : ""}
           <div class="actions">${boutonWa(lienGroupe(g), "Rejoindre sur WhatsApp")}
           ${chiffres(g.telephone) ? `<a class="btn clair" href="tel:+${chiffres(g.telephone)}">${ic("phone")} Appeler</a>` : ""}</div>
         </div>`).join("")}</div>`;
@@ -401,7 +409,8 @@ const ECRANS = {
       <div class="chips">${CATEGORIES_VIDEO.map(c =>
         `<button class="chip ${c === categorieVideo ? "actif" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
       <div class="registre" id="listeVideos"></div>
-      <div class="actions centre"><a class="btn" target="_blank" rel="noopener" href="${esc(sur(SITE.chaineYoutube))}">${ic("play")} Voir toute la chaîne YouTube</a></div>`;
+      <div class="actions centre"><a class="btn" target="_blank" rel="noopener" href="${esc(sur(SITE.chaineYoutube))}">${ic("youtube")} Voir toute la chaîne YouTube</a>
+        <a class="btn clair" target="_blank" rel="noopener" href="${esc(sur(SITE.tiktok))}">${ic("tiktok")} Suivre le Daara sur TikTok</a></div>`;
   },
 
   bibliotheque() {
@@ -438,7 +447,7 @@ const ECRANS = {
   },
 
   rejoindre() {
-    return `${titre("Rejoindre le Daara", "Votre demande part par WhatsApp à votre cellule")}
+    return `${titre("Rejoindre le Daara", "Votre demande part au responsable de votre cellule")}
       <form id="formRejoindre" class="form panneau">
         <p class="rappel">${ic("scroll")}<span>Articles 1 et 2 du règlement : chaque adhérent doit avoir une carte de membre et connaître le règlement intérieur.</span></p>
         <label>Nom complet<input name="nom" required autocomplete="name"></label>
@@ -448,7 +457,8 @@ const ECRANS = {
           <label>Groupe<select name="groupe"><option>Gor Yalla</option><option>Sokhna</option></select></label>
         </div>
         <label>Message<textarea name="msg" rows="3"></textarea></label>
-        <button class="btn vert" type="submit">${ic("whatsapp")} Envoyer par WhatsApp</button>
+        <button class="btn vert" type="submit">${ic("whatsapp")} Envoyer ma demande</button>
+        <p class="info doux">${ic("info")}<span>La demande s'ouvre dans WhatsApp, adressée au responsable de la cellule. Si la cellule n'a pas encore de contact, elle s'ouvre dans votre messagerie, adressée au Daara (${esc(SITE.email)}).</span></p>
       </form>`;
   },
 
@@ -563,11 +573,11 @@ const APRES = {
       const l = LIVRES.filter(x => (cat === "Tous" || x.categorie === cat) && (x.titre + " " + x.auteur).toLowerCase().includes(q));
       $("listeLivres").innerHTML = l.map(x => `<div class="rang livre"><span class="carre petit">${ic(x.categorie === "Documents du Daara" ? "scroll" : x.categorie === "Lettres" ? "mail" : "book")}</span>
           <span class="corps"><b>${esc(x.titre)}</b>${x.arabe ? `<span class="ar-livre" lang="ar" dir="rtl">${esc(x.arabe)}</span>` : ""}<small>${esc(x.auteur)}, ${esc(x.categorie)}</small></span>
-          <span class="livre-actions"><a class="btn petit" target="_blank" rel="noopener" href="${esc(x.enLigne ? KEP + x.enLigne : sur(x.fichier))}">${ic("eye")} Lire</a>
+          <span class="livre-actions">${livrePdf(x) ? `<a class="btn petit" href="#/lire/${encodeURIComponent(slugLivre(x))}">${ic("eye")} Lire</a>` : `<a class="btn petit" target="_blank" rel="noopener" href="${esc(sur(x.fichier))}">${ic("eye")} Lire</a>`}
           ${x.traduction ? `<a class="btn clair petit" target="_blank" rel="noopener" href="${esc(KEP + x.traduction)}" aria-label="Traduction française de ${esc(x.titre)}">FR</a>` : ""}
           <a class="btn clair petit" href="${esc(sur(x.fichier))}" download aria-label="Télécharger ${esc(x.titre)}">${ic("download")}</a></span></div>`).join("")
         || `<div class="vide">${ic("book")}<b>Aucun document trouvé</b><p>Essayez un autre titre.</p></div>`;
-      if (l.some(x => x.enLigne)) $("listeLivres").insertAdjacentHTML("beforeend", `<p class="source-kep">Les khassidas s'ouvrent sur <a href="https://khassidaenpdf.net" target="_blank" rel="noopener">khassidaenpdf.net</a>, avec l'autorisation du site. « FR » ouvre la traduction française.</p>`);
+      if (l.some(x => x.enLigne)) $("listeLivres").insertAdjacentHTML("beforeend", `<p class="source-kep">Les khassidas se lisent directement ici. Textes : <a href="https://khassidaenpdf.net" target="_blank" rel="noopener">khassidaenpdf.net</a>, avec l'autorisation du site. « FR » ouvre la traduction française sur ce site.</p>`);
     };
     $("rechLivre").oninput = dessiner;
     document.querySelectorAll("[data-cat-livre]").forEach(b => b.onclick = () => {
@@ -583,7 +593,8 @@ const APRES = {
       const g = c.groupes.find(x => x.type === d.get("groupe"));
       const texte = `Salam, je souhaite rejoindre le ${SITE.nom}.\nNom : ${d.get("nom")}\nTéléphone : ${d.get("tel")}\nCellule : ${c.nom}\nGroupe : ${d.get("groupe")}\nMessage : ${d.get("msg")}`;
       const num = (g && chiffres(g.telephone)) || chiffres(SITE.whatsappGeneral);
-      window.open(`https://wa.me/${num}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+      if (num) window.open(`https://wa.me/${num}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+      else location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Rejoindre le " + SITE.nom)}&body=${encodeURIComponent(texte)}`;
     };
   },
   notifications() {
@@ -612,7 +623,7 @@ function rendre() {
   vue.dataset.page = ECRANS[page] ? page : "introuvable";
   vue.innerHTML = fn(a, b);
   if (APRES[page]) APRES[page](a, b);
-  const tab = page === "notifications" ? "notifications" : page === "bibliotheque" ? "bibliotheque"
+  const tab = page === "notifications" ? "notifications" : (page === "bibliotheque" || page === "lire") ? "bibliotheque"
     : (page === "pratique" || ONGLET_NAV[page] === "pratique") ? "pratique"
     : ["profil", "compte", "apropos", "aide"].includes(page) ? "profil" : "accueil";
   document.querySelectorAll("#tabbar a").forEach(x => x.classList.toggle("actif", x.dataset.tab === tab));
