@@ -80,6 +80,7 @@ Object.assign(ICONES, {
   refresh: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>',
   pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
   minus: '<path d="M5 12h14"/>',
 });
 
@@ -133,7 +134,6 @@ const nbArticles = REGLEMENT.reduce((t, c) => t + c.articles.length, 0);
 const vue = $("vue");
 let regionActive = "Toutes";
 let texteCellule = "";
-let categorieVideo = "Toutes";
 let installEvent = null;
 
 // ---------------------------------------------------------------- éléments fixes
@@ -208,7 +208,7 @@ function explorer() {
     ]},
     { t: "Savoir", items: [
       { k: "bibliotheque", i: "book", t: "Bibliothèque", d: "Khassaïdes, lettres et documents en PDF", c: pl(LIVRES.length, "document", "documents") },
-      { k: "videos", i: "play", t: "Vidéos", d: "Sogne, reportages et kourels sur SIXAARVISUEL TV", c: pl(CATEGORIES_VIDEO.length - 1, "catégorie", "catégories") },
+      { k: "videos", i: "play", t: "Vidéos", d: "Sogne, reportages et kourels sur SIXAARVISUEL TV", c: "Mises à jour seules" },
       { k: "reglement", i: "scroll", t: "Règlement intérieur", d: "Les règles de vie et de culture du Daara", c: pl(nbArticles, "article", "articles") },
       { k: "evenements", i: "calendar", t: "Rendez-vous", d: "Goudi Aldiouma, Daara Drouss, Sam Fall…", c: pl(EVENEMENTS.length, "rendez-vous", "rendez-vous") },
     ]},
@@ -406,9 +406,7 @@ const ECRANS = {
   videos() {
     return `${titre("Vidéos", "La chaîne SIXAARVISUEL TV : informer, éduquer, servir")}
       <input id="rechVideo" class="recherche" type="search" placeholder="Rechercher une vidéo" aria-label="Rechercher une vidéo">
-      <div class="chips">${CATEGORIES_VIDEO.map(c =>
-        `<button class="chip ${c === categorieVideo ? "actif" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-      <div class="registre" id="listeVideos"></div>
+      <div class="registre" id="listeVideos"><div class="vide">${ic("play")}<b>Chargement des dernières vidéos…</b></div></div>
       <div class="actions centre"><a class="btn" target="_blank" rel="noopener" href="${esc(sur(SITE.chaineYoutube))}">${ic("youtube")} Voir toute la chaîne YouTube</a>
         <a class="btn clair" target="_blank" rel="noopener" href="${esc(sur(SITE.tiktok))}">${ic("tiktok")} Suivre le Daara sur TikTok</a></div>`;
   },
@@ -540,28 +538,40 @@ const APRES = {
     });
   },
   videos() {
+    const boite = $("listeVideos");
+    let liste = [];
+    const dateFr = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d; } };
     const dessiner = () => {
+      if (!boite.isConnected) return;
       const q = $("rechVideo").value.toLowerCase();
-      const l = VIDEOS.filter(v => (categorieVideo === "Toutes" || v.categorie === categorieVideo) && (v.titre + v.description).toLowerCase().includes(q));
-      $("listeVideos").innerHTML = l.map(v => `
-        <button class="rang" data-video="${VIDEOS.indexOf(v)}">
-          <span class="vignette">${v.id ? `<img src="https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}${ic("play")}</span>
-          <span class="corps"><b>${esc(v.titre)}</b><small>${esc(v.description)}</small><small class="date">${esc(v.categorie)}, ${esc(v.date)}${v.duree ? ", " + esc(v.duree) : ""}</small></span></button>`).join("")
-        || `<div class="vide">${ic("play")}<b>Aucune vidéo trouvée</b><p>Changez de catégorie ou de mot de recherche.</p></div>`;
-      $("listeVideos").querySelectorAll("[data-video]").forEach(b => b.onclick = () => {
-        const v = VIDEOS[+b.dataset.video];
-        if (v.id) ouvrirModal(`<h4 class="modal-t">${esc(v.titre)}</h4>
+      const l = liste.filter(v => v.titre.toLowerCase().includes(q));
+      boite.innerHTML = l.map(v => `
+        <button class="rang" data-video="${esc(v.id)}">
+          <span class="vignette"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${ic("play")}</span>
+          <span class="corps"><b>${esc(v.titre)}</b><small class="date">${v.court ? "Short, " : ""}${esc(dateFr(v.date))}</small></span></button>`).join("")
+        || `<div class="vide">${ic("play")}<b>Aucune vidéo trouvée</b><p>Essayez un autre mot.</p></div>`;
+      boite.querySelectorAll("[data-video]").forEach(b => b.onclick = () => {
+        const v = liste.find(x => x.id === b.dataset.video);
+        ouvrirModal(`<h4 class="modal-t">${esc(v.titre)}</h4>
           <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.titre)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`);
-        else window.open(sur(SITE.chaineYoutube), "_blank", "noopener");
       });
     };
     $("rechVideo").oninput = dessiner;
-    document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
-      categorieVideo = b.dataset.cat;
-      document.querySelectorAll("[data-cat]").forEach(x => x.classList.toggle("actif", x === b));
-      dessiner();
-    });
-    dessiner();
+    // videos.json est mis à jour automatiquement par GitHub toutes les 3 heures (outils/videos.py)
+    const sources = ["https://raw.githubusercontent.com/awaFAYE-maker/Tazawoudou_Sixaar/main/videos.json", "videos.json"];
+    (async () => {
+      for (const u of sources) {
+        try {
+          const r = await fetch(u, { cache: "no-cache" });
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (Array.isArray(d.videos) && d.videos.length) { liste = d.videos; stock.set("sixaar_videos", liste); return dessiner(); }
+        } catch (e) { /* source suivante */ }
+      }
+      liste = stock.get("sixaar_videos", []);
+      if (liste.length) return dessiner();
+      if (boite.isConnected) boite.innerHTML = `<div class="vide">${ic("play")}<b>Les vidéos n'ont pas pu se charger</b><p>Vérifiez votre connexion, ou ouvrez directement la chaîne.</p></div>`;
+    })();
   },
   bibliotheque() {
     let cat = "Tous";

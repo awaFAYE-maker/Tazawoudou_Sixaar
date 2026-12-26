@@ -663,3 +663,4 @@ body.plein main{max-width:none;padding:0}
 .liseuse-feuille{width:calc(100% * var(--zoom));aspect-ratio:1 / var(--ratio);margin:0 auto .8rem;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35);overflow:hidden}
 .liseuse-feuille canvas{display:block;width:100%;height:auto}
 .liseuse,.liseuse-barre{max-width:780px;margin-left:auto;margin-right:auto}
+.lien-agenda{align-self:flex-start;margin-top:.5rem}

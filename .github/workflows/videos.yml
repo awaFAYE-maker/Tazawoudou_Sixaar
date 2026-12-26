@@ -1,0 +1,19 @@
+# Met à jour videos.json avec les dernières vidéos de SIXAARVISUEL TV, toutes les 3 heures.
+name: Videos YouTube
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/videos.py
+      - run: |
+          git config user.name "Daara Sixaar (automatique)"
+          git config user.email "actions@users.noreply.github.com"
+          git add videos.json
+          git diff --cached --quiet || (git commit -m "Videos YouTube a jour" && git push)

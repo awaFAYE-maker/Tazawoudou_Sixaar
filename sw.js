@@ -1,9 +1,9 @@
 // Service worker : l'application s'ouvre même avec une mauvaise connexion.
 // Réseau d'abord (tu vois toujours la dernière version), cache en secours.
-const CACHE = "sixaar-v18";
+const CACHE = "sixaar-v19";
 const CACHE_PDF = "sixaar-pdf"; // khassidas déjà ouverts, lisibles hors ligne
 const CACHE_CORAN = "sixaar-coran"; // sourates déjà ouvertes, lisibles hors ligne
-const BASE = ["./", "index.html", "style.css", "script.js", "pratique.js", "pratique-plus.js", "data.js", "manifest.json", "img/logo.png", "img/motif.svg", "img/motif-clair.svg", "liseuse.js"];
+const BASE = ["./", "index.html", "style.css", "script.js", "pratique.js", "pratique-plus.js", "data.js", "manifest.json", "img/logo.png", "img/motif.svg", "img/motif-clair.svg", "liseuse.js", "feuilles.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));

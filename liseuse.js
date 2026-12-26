@@ -6,6 +6,13 @@
 
 const slugLivre = (l) => (l.fichier || "").replace(/^pdf\//, "").replace(/\.pdf$/i, "");
 const livrePdf = (l) => /^pdf\/.+\.pdf$/i.test(l.fichier || "");
+/** Partage le lien du khassida : menu du téléphone s'il existe, sinon WhatsApp. */
+const partagerKhassida = async (x) => {
+  const lien = location.href.split("#")[0] + "#/lire/" + encodeURIComponent(slugLivre(x));
+  const texte = `${x.titre}${x.arabe ? " (" + x.arabe + ")" : ""}, à lire sur le site du ${SITE.nom}`;
+  if (navigator.share) { try { await navigator.share({ title: x.titre, text: texte, url: lien }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  window.open(`https://wa.me/?text=${encodeURIComponent(texte + " : " + lien)}`, "_blank", "noopener");
+};
 let liseuse = null; // { doc, obs, ... } de la page ouverte
 
 ONGLET_NAV.lire = "bibliotheque";
@@ -21,6 +28,7 @@ ECRANS.lire = (slug) => {
       <button class="btn clair petit" id="lzPlus" aria-label="Agrandir">${ic("plus")}</button>
       <span class="liseuse-espace"></span>
       ${x.traduction ? `<a class="btn clair petit" target="_blank" rel="noopener" href="${esc(KEP + x.traduction)}" aria-label="Traduction française">FR</a>` : ""}
+      <button class="btn clair petit" id="lzPartager" aria-label="Partager ce khassida">${ic("share")}</button>
       <a class="btn clair petit" href="${esc(sur(x.fichier))}" download aria-label="Télécharger">${ic("download")}</a>
     </div>
     <div class="liseuse" id="lzPages"><div class="vide" id="lzEtat">${ic("book")}<b>Ouverture du khassida…</b></div></div>
@@ -41,6 +49,7 @@ APRES.lire = async (slug) => {
     if (liseuse === etat) liseuse = null;
     window.avantRendu = avant; if (avant) avant();
   };
+  $("lzPartager").onclick = () => partagerKhassida(x);
   const boite = $("lzPages");
   const echec = () => {
     if (etat.fini) return;

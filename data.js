@@ -17,6 +17,10 @@ const SITE = {
   email: "tazawoudusixaar70@gmail.com",
   chaineYoutube: "https://www.youtube.com/@sixaarvisuel_tv",
   tiktok: "https://www.tiktok.com/@daaratazawudousixaar",
+  // Annonces et agenda tenus dans un tableau Google Sheets (Fichier > Partager > Publier sur le web > CSV).
+  // Collez ici l'adresse CSV de chaque onglet. Vide = on garde les annonces écrites plus bas dans ce fichier.
+  feuilleAnnonces: "",
+  feuilleAgenda: "",
   photoAccueil: "", // ex: "img/accueil.jpg" (vraie photo, avec l'accord de la personne)
   // Paiement des cotisations (ne mets PAS de totaux sur le site public)
   paiement: {
@@ -375,13 +379,8 @@ const PROJETS = [
 // ---------- VIDÉOS ----------
 // id = la partie après "v=" dans le lien YouTube (https://www.youtube.com/watch?v=ABC123 -> "ABC123")
 // Laisse id: "" si tu n'as pas encore l'identifiant : le bouton ouvrira alors la chaîne.
-const CATEGORIES_VIDEO = ["Toutes", "Actualités du Daara", "Sogne", "Reportages", "Événements", "Kourels", "Daara Vacances", "JAZBOUL XOULÔB TV"];
-const VIDEOS = [
-  { id: "", titre: "Exemple : Sogne du Dieuwrine", description: "Remplace par le vrai titre de la vidéo.", categorie: "Sogne", date: "À renseigner", duree: "" },
-  { id: "", titre: "Exemple : Grande rencontre du Daara", description: "Moments forts de la rencontre annuelle.", categorie: "Événements", date: "À renseigner", duree: "" },
-  { id: "", titre: "Exemple : Kourel Xassida", description: "Prestation du Kourel lors d'une soirée Xassida.", categorie: "Kourels", date: "À renseigner", duree: "" },
-  { id: "", titre: "Exemple : Actualités du Daara", description: "Retour sur les activités et projets.", categorie: "Actualités du Daara", date: "À renseigner", duree: "" },
-];
+// Les vidéos ne se renseignent plus ici : elles viennent toutes seules de la chaîne
+// SIXAARVISUEL TV (fichier videos.json, mis à jour par GitHub toutes les 3 heures).
 
 // ---------- GALERIE ----------
 // Mets tes photos dans le dossier img/ puis ajoute des lignes :
