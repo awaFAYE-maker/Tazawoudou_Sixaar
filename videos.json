@@ -2,18 +2,6 @@
  "chaine": "UC85oV9xYcBbvKtCwGNAa80w",
  "videos": [
   {
-   "id": "Wp5St9wXNrw",
-   "titre": "SIXAARVISUEL TV est en direct !",
-   "date": "2026-12-26",
-   "court": false
-  },
-  {
-   "id": "yV0KnDzpzkk",
-   "titre": "🔴EN DIRECT : Ouverture officiel Daara Tazawudou Sixaar TEUNGUETH",
-   "date": "2026-12-26",
-   "court": false
-  },
-  {
    "id": "otCRxMBXOvM",
    "titre": "WATHIAYOU THIANT GUI N3: Invité Cheikh Abdoulahate Beye",
    "date": "2026-12-16",
@@ -38,14 +26,8 @@
    "court": false
   },
   {
-   "id": "uVtUk-a7PL8",
-   "titre": "🔴EN DIRECT : Ngonte Soxna Diarra Daara Tazawudou Sixaar Thies",
-   "date": "2026-12-07",
-   "court": false
-  },
-  {
    "id": "O8X3OqyBCr0",
-   "titre": "SIXAARVISUEL TV est en direct !",
+   "titre": "SIXAARVISUEL TV est en direct !",
    "date": "2026-12-07",
    "court": false
   },
@@ -65,6 +47,48 @@
    "id": "y_kLY2voH8Y",
    "titre": "ALAHOU QAD’JAHALANI : Kourel 1 Darra Tazawudou Sixaar Thies",
    "date": "2026-11-28",
+   "court": false
+  },
+  {
+   "id": "H6PeJ9n6sgI",
+   "titre": "🔴EN DIRECT: Goudi aldiouma daara tazawudou sixaar Thies",
+   "date": "2026-11-27",
+   "court": false
+  },
+  {
+   "id": "ZOHQqOmbOe8",
+   "titre": "🔴EN DIRECT: Goudi aldiouma daara tazawudou sixaar Thies",
+   "date": "2026-11-27",
+   "court": false
+  },
+  {
+   "id": "ZjWccFCxpS4",
+   "titre": "MAWAHIBOU dadju Serign Daouda Fall : Kourel 1 Daara Tazawudou Sixaar Thies",
+   "date": "2026-11-24",
+   "court": false
+  },
+  {
+   "id": "RjLfJRqZ2Mg",
+   "titre": "GOUDI MAME CHEIKH : Daara Tazawudou Sixaar Thies",
+   "date": "2026-11-18",
+   "court": false
+  },
+  {
+   "id": "G33NhjZ-xRE",
+   "titre": "🔴EN DIRECT : Goudi mame cheikh daara tazawudou sixaar thies",
+   "date": "2026-11-18",
+   "court": false
+  },
+  {
+   "id": "_r5kWCJ88wY",
+   "titre": "🔴EN DIRECT : Ngonte soxna jarratoulahi sogné Dieuwrigne Thiaw",
+   "date": "2026-11-16",
+   "court": false
+  },
+  {
+   "id": "bew7lrTo0nE",
+   "titre": "🔴EN DIRECT: Ngonte soxna diarratoulahi daara tazawudou sixaar thies",
+   "date": "2026-11-09",
    "court": false
   }
  ]
