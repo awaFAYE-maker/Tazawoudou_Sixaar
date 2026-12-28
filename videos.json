@@ -2,6 +2,12 @@
  "chaine": "UC85oV9xYcBbvKtCwGNAa80w",
  "videos": [
   {
+   "id": "Linnh-jnOlI",
+   "titre": "OUVERTURE OFFICIEL DAARA TAZAWUDOU SIXAAR TEUNGUETH",
+   "date": "2026-12-28",
+   "court": false
+  },
+  {
    "id": "otCRxMBXOvM",
    "titre": "WATHIAYOU THIANT GUI N3: Invité Cheikh Abdoulahate Beye",
    "date": "2026-12-16",
@@ -83,12 +89,6 @@
    "id": "_r5kWCJ88wY",
    "titre": "🔴EN DIRECT : Ngonte soxna jarratoulahi sogné Dieuwrigne Thiaw",
    "date": "2026-11-16",
-   "court": false
-  },
-  {
-   "id": "bew7lrTo0nE",
-   "titre": "🔴EN DIRECT: Ngonte soxna diarratoulahi daara tazawudou sixaar thies",
-   "date": "2026-11-09",
    "court": false
   }
  ]
