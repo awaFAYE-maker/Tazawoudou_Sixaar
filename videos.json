@@ -2,26 +2,20 @@
  "chaine": "UC85oV9xYcBbvKtCwGNAa80w",
  "videos": [
   {
-   "id": "Wd6EOOHgxM4",
+   "id": "XSORcxZrLcQ",
+   "titre": "🔴EN DIRECT : Besup Sante Serigne Touba Daara Tazawudou Sixaar édition 2026",
+   "date": "2026-12-31",
+   "court": false
+  },
+  {
+   "id": "vgjP_HINbfM",
    "titre": "Thiante Sante Serigne Touba Daara Tazawudou Sixaar",
    "date": "2026-12-31",
    "court": false
   },
   {
-   "id": "DXSOzZ_MVpw",
-   "titre": "Thiante Sante Serigne Touba Daara Tazawudou Sixaar",
-   "date": "2026-12-31",
-   "court": false
-  },
-  {
-   "id": "Osk2p6Xd_k0",
-   "titre": "Thiante Sante Serigne Touba Daara Tazawudou Sixaar",
-   "date": "2026-12-31",
-   "court": false
-  },
-  {
-   "id": "rTjY_tqiwqU",
-   "titre": "Thiante Sante Serigne Touba Daara Tazawudou Sixaar",
+   "id": "e06XaF8CG7A",
+   "titre": "🔴EN DIRECT : Besup Sante Serigne Touba Daara Tazawudou Sixaar édition 2026",
    "date": "2026-12-31",
    "court": false
   },
@@ -89,6 +83,12 @@
    "id": "y_kLY2voH8Y",
    "titre": "ALAHOU QAD’JAHALANI : Kourel 1 Darra Tazawudou Sixaar Thies",
    "date": "2026-11-28",
+   "court": false
+  },
+  {
+   "id": "H6PeJ9n6sgI",
+   "titre": "🔴EN DIRECT: Goudi aldiouma daara tazawudou sixaar Thies",
+   "date": "2026-11-27",
    "court": false
   }
  ]
