@@ -2,6 +2,30 @@
  "chaine": "UC85oV9xYcBbvKtCwGNAa80w",
  "videos": [
   {
+   "id": "PuFlsnsTs0g",
+   "titre": "WAXTANE : Serigne Djily Koso Mbacke Thiante annuel Daara Tazawudou Sixaar",
+   "date": "2027-01-02",
+   "court": false
+  },
+  {
+   "id": "-uJNCsQa8oQ",
+   "titre": "RAJASS : Serigne Moustapha Gning Thiante Annuel Daara Tazawudou Sixaar édition 2026",
+   "date": "2027-01-02",
+   "court": false
+  },
+  {
+   "id": "c3i8yvEkIOQ",
+   "titre": "RAJASS : Serigne Ibrahima Gueye Thiante Annuel Daara Tazawudou Sixaar édition 2026",
+   "date": "2027-01-02",
+   "court": false
+  },
+  {
+   "id": "EUUPSKi4gRI",
+   "titre": "WAXTANE Chérif Assane Fall Thiante annuel Daara Tazawudou Sixaar",
+   "date": "2027-01-02",
+   "court": false
+  },
+  {
    "id": "wRDpgSOKVwE",
    "titre": "🔴EN DIRECT : Besoup Sante Serigne Touba Daara Tazawudou Sixaar édition 2016",
    "date": "2027-01-01",
@@ -65,30 +89,6 @@
    "id": "O8X3OqyBCr0",
    "titre": "SIXAARVISUEL TV est en direct !",
    "date": "2026-12-07",
-   "court": false
-  },
-  {
-   "id": "d86QwFfTHwM",
-   "titre": "🔴EN DIRECT : Ngone soxna jarratoulahi Darra Tazawudou Sixaar Thies",
-   "date": "2026-11-30",
-   "court": false
-  },
-  {
-   "id": "-ie0cphPj9k",
-   "titre": "🔴EN DIRECT : Ngonte soxna jarratoulahi Thies",
-   "date": "2026-11-29",
-   "court": false
-  },
-  {
-   "id": "y_kLY2voH8Y",
-   "titre": "ALAHOU QAD’JAHALANI : Kourel 1 Darra Tazawudou Sixaar Thies",
-   "date": "2026-11-28",
-   "court": false
-  },
-  {
-   "id": "H6PeJ9n6sgI",
-   "titre": "🔴EN DIRECT: Goudi aldiouma daara tazawudou sixaar Thies",
-   "date": "2026-11-27",
    "court": false
   }
  ]
